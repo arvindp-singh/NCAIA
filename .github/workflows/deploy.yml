@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up SSH
         run: |
@@ -27,12 +27,13 @@ jobs:
         run: |
           rsync -avz --delete \
             --exclude '.git' --exclude '.github' --exclude '.env' \
-            -e "ssh -p ${{ secrets.VPS_PORT || 22 }}" \
+            --exclude 'Dockerfile' --exclude 'nginx.conf' --exclude 'docker-compose*.yml' --exclude 'node_modules' --exclude 'dist' \
+            -e "ssh -o StrictHostKeyChecking=accept-new -p ${{ secrets.VPS_PORT || 22 }}" \
             ./ ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:${{ secrets.VPS_PATH }}/
 
       - name: Restart application
         run: |
-          ssh -p ${{ secrets.VPS_PORT || 22 }} ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} << 'EOF'
+          ssh -o StrictHostKeyChecking=accept-new -p ${{ secrets.VPS_PORT || 22 }} ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} << 'EOF'
             cd ${{ secrets.VPS_PATH }}
             if [ -f docker-compose.yml ] || [ -f compose.yml ]; then
               docker compose up -d --build --remove-orphans
