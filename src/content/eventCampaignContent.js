@@ -1,9 +1,24 @@
-export const eventCampaignContent = {
+export interface EventCampaignContent {
+  badge: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: { src: string; alt: string };
+  date: string;
+  time: string;
+  venue: string[];
+  highlights: string[];
+  cta: string;
+  ctaHref: string;
+  footerNote: string;
+}
+
+export const eventCampaignContent: EventCampaignContent = {
   badge: "Upcoming Event",
   title: "Empowering Small Businesses & Startups",
   subtitle: "Federal, State Opportunities & Congressional Awards 2026",
   description:
-    "Startup ideas in AI, Cyber Security, Quantum Computing and other start-ups. The perfect opportunity to register your business.",
+    "Startup ideas in AI, cybersecurity, quantum computing, and more. The perfect opportunity to register your business.",
   image: {
     src: "/images/events/small-business-event-flyer.jpeg",
     alt: "NCAIA Empowering Small Businesses & Startups event flyer",
@@ -23,6 +38,6 @@ export const eventCampaignContent = {
   ],
   cta: "For More Information & To Register",
   ctaHref:
-    "https://funzippy.com/event/Empowering-Small-Businesses-&-Startups-Quantum-Computing-AI-Cybersecurity/miqfsvsouII",
+    "https://funzippy.com/event/Empowering-Small-Businesses-%26-Startups-Quantum-Computing-AI-Cybersecurity/miqfsvsouII",
   footerNote: "Together We Build Stronger Businesses & Communities",
 };
