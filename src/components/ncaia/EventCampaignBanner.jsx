@@ -1,19 +1,39 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { CalendarDays, MapPin, Clock, Star, ArrowRight } from 'lucide-react';
-import useScrollAnimation from '@/hooks/useScrollAnimation';
-import { eventCampaignContent as event } from '@/content/eventCampaignContent';
+import React from "react";
+import { motion } from "framer-motion";
+import { CalendarDays, MapPin, Clock, Star, ArrowRight } from "lucide-react";
+import useScrollAnimation from "@/hooks/useScrollAnimation";
+import { eventCampaignContent as event } from "@/content/eventCampaignContent";
 
 export default function EventCampaignBanner() {
   const [ref, isVisible] = useScrollAnimation();
 
+  // Opens the registration page in a new tab; if the browser blocks the popup,
+  // it falls back to navigating the current tab so the link always works.
+  const openRegistration = (e) => {
+    e.preventDefault();
+    const win = window.open(event.ctaHref, "_blank");
+    if (win) {
+      win.opener = null;
+    } else {
+      window.location.href = event.ctaHref;
+    }
+  };
+
   return (
     <section className="py-16 sm:py-20 bg-gradient-to-br from-navy via-navy-light to-brass/20 relative overflow-hidden">
-      <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-saffron/20 blur-3xl" aria-hidden="true" />
-      <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-brass/20 blur-3xl" aria-hidden="true" />
+      <div
+        className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-saffron/20 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-brass/20 blur-3xl"
+        aria-hidden="true"
+      />
 
-      <div ref={ref} className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div
+        ref={ref}
+        className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+      >
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isVisible ? { opacity: 1, y: 0 } : {}}
@@ -27,7 +47,12 @@ export default function EventCampaignBanner() {
             transition={{ duration: 0.7, delay: 0.1 }}
             className="mx-auto w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl shadow-navy/40 border border-white/10"
           >
-            <img src={event.image.src} alt={event.image.alt} className="w-full h-auto block" loading="lazy" />
+            <img
+              src={event.image.src}
+              alt={event.image.alt}
+              className="w-full h-auto block"
+              loading="lazy"
+            />
           </motion.div>
 
           {/* Details */}
@@ -68,7 +93,9 @@ export default function EventCampaignBanner() {
             </div>
 
             <div className="mb-8">
-              <p className="text-white/40 text-xs font-bold uppercase tracking-wider mb-3">Event Highlights</p>
+              <p className="text-white/40 text-xs font-bold uppercase tracking-wider mb-3">
+                Event Highlights
+              </p>
               <ul className="flex flex-wrap justify-center lg:justify-start gap-2">
                 {event.highlights.map((item) => (
                   <li
@@ -82,13 +109,16 @@ export default function EventCampaignBanner() {
               </ul>
             </div>
 
-            <Link
-              to={event.ctaTo}
+            <a
+              href={event.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={openRegistration}
               className="inline-flex items-center justify-center gap-2 px-8 py-4 text-base font-semibold rounded-xl bg-saffron text-white hover:bg-saffron-dark transition-all duration-300 shadow-lg shadow-saffron/30 hover:shadow-saffron/50 hover:-translate-y-0.5"
             >
               {event.cta}
               <ArrowRight size={18} />
-            </Link>
+            </a>
           </div>
         </motion.div>
 
